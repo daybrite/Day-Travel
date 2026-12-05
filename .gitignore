@@ -1,5 +1,7 @@
 /target/
 /build/
+# A clean sample build resolves the latest compatible crates.
+/Cargo.lock
 # Machine-local dependency patches from `day patch`.
 /.cargo/config.toml
 /website/.daysite/

@@ -104,7 +104,7 @@ The store-field waiver covers missing privacy-policy URLs for this unpublished s
 
 ## CI and project website
 
-`.github/workflows/ci.yml` uses the standard `daybrite/actions` app workflow. It runs on pushes to `main`, pull requests, version tags, manual dispatch, and nightly at 22:30 America/New_York. `day-deps: main` resolves Day's main branch once per run; every target uses that commit for both its dependencies and CLI.
+`.github/workflows/ci.yml` uses the standard `daybrite/actions` app workflow. It runs on pushes to `main`, pull requests, version tags, manual dispatch, and nightly at 22:30 America/New_York. CI resolves the latest compatible crates.io dependencies once per run. All targets use that resolution and its matching published Day CLI.
 
 CI captures all **28 cities × 7 locales × 2 themes × 10 targets = 3,920 PNGs** (392 per target). The shared workflow does not support legacy `windows-xaml`; it remains available locally through the same 392-image capture wrapper. iOS, Android, and HarmonyOS each use one portrait phone. Every destination gets one viewport image. The completeness check runs before artifact upload and website publication. Capture failures block publication.
 

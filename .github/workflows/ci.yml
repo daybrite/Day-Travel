@@ -32,9 +32,7 @@ jobs:
       # The shared workflow does not accept the legacy windows-xaml target. Keep it
       # in Day.toml for local comparisons; CI covers every supported target below.
       targets: macos-appkit, macos-gtk, macos-qt, ios-uikit, android-material, linux-gtk, linux-qt, windows-winui, harmony-arkui, web-dom
-      # Resolve main once per run. Every build and its CLI use that same Day commit,
-      # including scheduled runs (the shared workflow's auto mode would use releases).
-      day-deps: main
+      day-deps: published
       preflight-checks: fmt clippy test
       # demo.yaml changes the selected language. Capture walkthroughs deliberately
       # preserve the launch locale and start with fresh state for every appearance.
