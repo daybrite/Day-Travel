@@ -252,7 +252,7 @@ fn home(path: Signal<Vec<Page>>, view: MapView, query: Signal<String>) -> impl P
                 when(
                     || !DESKTOP,
                     move || {
-                        text_field(query)
+                        search_field(query)
                             .placeholder(res::str::search_cities())
                             .a11y(|a| a.label(res::str::search_cities()))
                             .grow(Dimension::Width)
@@ -290,8 +290,7 @@ fn home(path: Signal<Vec<Page>>, view: MapView, query: Signal<String>) -> impl P
                             .subtitle(move || destinations::info(slot.get()).country)
                             .id_of(move || day::id!(city_row, slot.key()))
                     })
-                    .on_select(move |i| path.set(vec![Page::City(i)]))
-                    .on_activate(move |i| path.set(vec![Page::City(i)]))
+                    .on_navigate(move |i| path.set(vec![Page::City(i)]))
                     .separators()
                     .height(320.0)
                     .grow(Dimension::Width)

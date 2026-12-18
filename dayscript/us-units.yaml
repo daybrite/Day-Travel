@@ -4,7 +4,7 @@ flow:
   - tap: { id: open_settings }
   - select: { id: language_picker, index: 1 }
   - nav_back: {}
-  - select: { id: city_list, index: 0 }
+  - activate: { id: city_list, index: 0 }
   - assert_text: { id: trip_title, key: city_paris }
   - nav_back: {}
   - tap: { id: open_settings }

@@ -12,7 +12,7 @@ flow:
   - tap: { id: map_world }
   - scroll_to: { id: home_screen, edge: top }
   - input: { id: city_search, text: "Tokyo" }
-  - select: { id: city_list, index: 0 }
+  - activate: { id: city_list, index: 0 }
   - wait_for: { id: trip_title }
   - assert_text: { id: trip_title, key: city_tokyo }
   - assert_route: { route: city-1 }
