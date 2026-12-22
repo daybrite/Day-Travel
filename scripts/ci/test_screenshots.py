@@ -79,7 +79,7 @@ class CaptureCoverageTests(unittest.TestCase):
             self.assertNotIn("language_picker", text)
             self.assertNotIn("select_language", text)
             if kind == "mobile":
-                indices = re.findall(r"select: \{ id: city_list, index: (\d+) \}", text)
+                indices = re.findall(r"activate: \{ id: city_list, index: (\d+) \}", text)
                 self.assertEqual([int(i) for i in indices], list(range(len(cities))))
             else:
                 self.assertEqual(text.splitlines()[2], "  - wait_for: { id: city_sidebar }")

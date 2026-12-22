@@ -70,7 +70,7 @@ for kind in ['desktop', 'mobile']:
     for line in flow:
         if kind == 'mobile' and '/city-' in line:
             index = int(line.split('/city-')[1].split()[0])
-            line = f'  - select: {{ id: city_list, index: {index} }}'
+            line = f'  - activate: {{ id: city_list, index: {index} }}'
         elif kind == 'desktop':
             line = line.replace('nav_back: {}', 'navigate: { route: /discover }')
             line = line.replace('wait_for: { id: home_screen }', 'wait_for: { id: city_sidebar }')
