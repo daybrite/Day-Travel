@@ -214,9 +214,10 @@ fn map_section(view: MapView) -> impl Piece {
         .spacing(Space::S)
         .padding(Space::M)
         .align(HAlign::Leading),
-        map.height(320.0)
+        // `.a11y` annotates the node built so far: before the layout wrappers, on the map.
+        map.a11y(|a| a.label(res::str::map_heading()))
+            .height(320.0)
             .grow(Dimension::Width)
-            .a11y(|a| a.label(res::str::map_heading()))
             .id(day::id!(destination_map)),
     ))
     .spacing(0.0)
@@ -327,7 +328,11 @@ fn planning_controls(draft: Draft) -> impl Piece {
                 slider(draft.nights)
                     .range(2.0..=14.0)
                     .step(1.0)
-                    .a11y(|a| a.label(res::str::stay()))
+                    // Speak "4 nights", not the slider's bare number or percentage.
+                    .a11y(move |a| {
+                        a.label(res::str::stay())
+                            .value(res::str::stay_length(draft.nights))
+                    })
                     .grow(Dimension::Width)
                     .id(day::id!(stay_slider)),
                 label(res::str::stay_length(draft.nights)).id(day::id!(stay_length)),
@@ -453,8 +458,8 @@ fn city_page(
         .padding(Space::M)
         .grow(Dimension::Width),
         column((map
-            .grow(Dimension::Both)
             .a11y(move |a| a.label(res::str::city_map_label(destinations::title(city).format())))
+            .grow(Dimension::Both)
             .id(day::id!(city_map)),))
         // Compensate for bottom chrome exposed by the backend. Native navigation containers
         // may still clip at their safe area; the controls above remain inset.
@@ -500,6 +505,7 @@ fn trip_page(saved: Signal<Option<Trip>>, path: Signal<Vec<Page>>) -> impl Piece
                                 .font(Font::LargeTitle)
                                 .bold()
                                 .color(INK)
+                                .a11y(|a| a.role(Role::Heading(1)))
                                 .id(day::id!(saved_city)),
                             label(if trip.name.trim().is_empty() {
                                 res::str::trip_name_hint().format()

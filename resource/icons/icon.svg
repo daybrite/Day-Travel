@@ -1,1 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><defs><linearGradient id="day-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2f68"/><stop offset="1" stop-color="#1f1630"/></linearGradient><radialGradient id="day-glow"><stop offset="0" stop-color="#905ee7" stop-opacity="0.30"/><stop offset="1" stop-color="#905ee7" stop-opacity="0"/></radialGradient></defs><g id="day:background"><rect width="1024" height="1024" fill="url(#day-bg)"/><circle cx="512" cy="512" r="470" fill="url(#day-glow)"/></g><g id="day:foreground"><rect x="434.2" y="198.9" width="250.9" height="156.8" rx="77.8" fill="#905ee7" transform="rotate(11.5 559.7 277.3)"/><rect x="621.3" y="481.3" width="250.9" height="156.8" rx="77.8" fill="#5ee549" transform="rotate(101.5 746.7 559.7)"/><rect x="338.9" y="668.3" width="250.9" height="156.8" rx="77.8" fill="#905ee7" transform="rotate(191.5 464.3 746.7)"/><rect x="151.8" y="385.9" width="250.9" height="156.8" rx="77.8" fill="#5ee549" transform="rotate(281.5 277.3 464.3)"/><circle cx="512.0" cy="512.0" r="82.1" fill="#ebe9ef"/></g><g id="day:monochrome" display="none"><rect x="434.2" y="198.9" width="250.9" height="156.8" rx="77.8" fill="#000000" transform="rotate(11.5 559.7 277.3)"/><rect x="621.3" y="481.3" width="250.9" height="156.8" rx="77.8" fill="#000000" transform="rotate(101.5 746.7 559.7)"/><rect x="338.9" y="668.3" width="250.9" height="156.8" rx="77.8" fill="#000000" transform="rotate(191.5 464.3 746.7)"/><rect x="151.8" y="385.9" width="250.9" height="156.8" rx="77.8" fill="#000000" transform="rotate(281.5 277.3 464.3)"/><circle cx="512.0" cy="512.0" r="82.1" fill="#000000"/></g></svg>
+<!-- Copyright © The Daybrite Project, SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<!-- Folded Map: a three-panel paper map with a dashed route to a pin -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2c4a8f"/>
+      <stop offset="1" stop-color="#16244f"/>
+    </linearGradient>
+  </defs>
+  <rect id="day:background" width="1024" height="1024" fill="url(#bg)"/>
+  <g id="day:foreground" stroke-linejoin="round">
+    <path d="M 250 300 L 424 252 L 424 724 L 250 772 Z" fill="#fff3dc" stroke="#fff3dc" stroke-width="20"/>
+    <path d="M 424 252 L 600 300 L 600 772 L 424 724 Z" fill="#ecd3a6" stroke="#ecd3a6" stroke-width="20"/>
+    <path d="M 600 300 L 774 252 L 774 724 L 600 772 Z" fill="#fff3dc" stroke="#fff3dc" stroke-width="20"/>
+    <path d="M 250 520 C 300 500 340 560 424 540 L 424 724 L 250 772 Z" fill="#8fd3a8"/>
+    <path d="M 600 620 C 650 600 720 640 774 610 L 774 724 L 600 772 Z" fill="#8fd3a8"/>
+    <path d="M 424 600 C 480 620 540 600 600 640 L 600 772 L 424 724 Z" fill="#79bd93"/>
+    <path d="M 300 660 C 380 600 380 470 470 440 C 560 410 580 520 660 460" fill="none" stroke="#e5483d" stroke-width="18" stroke-linecap="round" stroke-dasharray="30 30"/>
+    <path d="M 680 432 C 640 432 616 404 616 372 C 616 336 645 310 680 310 C 715 310 744 336 744 372 C 744 404 720 432 680 432 Z M 680 432 L 680 432" fill="#e5483d"/>
+    <path d="M 640 400 L 680 470 L 720 400 Z" fill="#e5483d"/>
+    <circle cx="680" cy="372" r="24" fill="#fff3dc"/>
+  </g>
+  <g id="day:monochrome" display="none">
+    <path d="M 250 300 L 424 252 L 600 300 L 774 252 L 774 724 L 600 772 L 424 724 L 250 772 Z M 424 252 L 424 724 M 600 300 L 600 772" fill="none" stroke="#fff" stroke-width="30" stroke-linejoin="round"/>
+    <path d="M 300 660 C 380 600 380 470 470 440 C 560 410 580 520 660 460" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-dasharray="30 30"/>
+    <path d="M 680 432 C 640 432 616 404 616 372 C 616 336 645 310 680 310 C 715 310 744 336 744 372 C 744 404 720 432 680 432 Z" fill="#fff"/>
+    <path d="M 640 400 L 680 470 L 720 400 Z" fill="#fff"/>
+  </g>
+</svg>
