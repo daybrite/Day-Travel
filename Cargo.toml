@@ -1,6 +1,11 @@
+[workspace]
+
+[workspace.package]
+version = "0.2.0"
+
 [package]
 name = "day-travel"
-version = "0.2.0"
+version.workspace = true
 edition = "2024"
 
 [lib]
@@ -44,5 +49,3 @@ undocumented_unsafe_blocks = "warn"
 # `unwrap()` aborts the app with no explanation. Return the error, or use `expect("…")` with the
 # invariant that makes the failure impossible. Tests are exempt (clippy.toml).
 unwrap_used = "warn"
-
-[workspace]
